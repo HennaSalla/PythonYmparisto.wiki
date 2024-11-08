@@ -14,6 +14,8 @@ identityCheck2.py | Henkilötunnuksen tarkistus ja iän laskenta
 sound.py | Sovelluksen äänet
 dataBase.py | Tietokantayhteydet
 
+![Kirjastojen ja moduulien riippuvuudet](https://github.com/HennaSalla/PythonYmparisto/blob/dev-code128B/Docs/Pictures/Riipuvuudet.drawio.png)
+
 ## Tarvittavat kirjastot
 Sovellus käyttää sekä Pythonin sisäisiä että erikseen ladattavia ulkoisia kirjastoja. Tärkeimmät ulkoiset kirjastot ovat `PyQt6`
 
