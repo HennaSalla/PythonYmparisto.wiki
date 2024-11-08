@@ -16,3 +16,5 @@ dataBase.py | Tietokantayhteydet
 
 ## Tarvittavat kirjastot
 Sovellus käyttää sekä Pythonin sisäisiä että erikseen ladattavia ulkoisia kirjastoja. Tärkeimmät ulkoiset kirjastot ovat `PyQt6`
+
+> :reminder_ribbon: Muista aina, kun lisäät ulkoisen kirjaston `pip install` komennolla, päivitä myös `requiremensts.txt` tiedosto komenolla `pip freeze > requirements.txt`.
