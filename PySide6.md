@@ -96,7 +96,89 @@ if label != Nonne:
 
 ## Python-tiedostoksi käänetty käyttöliitymä
 
-Joskus on helpompaa käsitellä käyttöliittymäelementtejä suoraan Python-objektina. Käyttöliittymätiedoston konvertoidaan komenolla `pyside6-uic mainWindow.ui -o ui_MainWindow.py`. Konvertoidun tiedoston alku näyttää seuraavlata:
+Joskus on helpompaa käsitellä käyttöliittymäelementtejä suoraan Python-objektina. Käyttöliittymätiedoston konvertoidaan komenolla `pyside6-uic mainWindow.ui -o MainWindow.py`. Konvertoidun tiedoston alku näyttää seuraavlata:
 
 ```python
+# Form generated from reading UI file 'mainWindow.ui'
+# ===================================================
+
+# Tarvittavat kirjastot, tulevat automaattisesti ei-käytetyt poistettu
+from PySide6.QtCore import (QCoreApplication, QMetaObject, QRect)
+from PySide6.QtWidgets import (QLabel, QLineEdit,
+    QMenuBar, QPushButton, QStatusBar, QWidget)
+
+# Luokka, josta luodaan varsinaisen ohjelman pääikkuna
+class Ui_MainWindow(object):
+    def setupUi(self, MainWindow):
+        if not MainWindow.objectName():
+            MainWindow.setObjectName(u"MainWindow")
+        MainWindow.resize(800, 1008)
+        self.centralwidget = QWidget(MainWindow)
+        self.centralwidget.setObjectName(u"centralwidget")
+        self.lineEdit = QLineEdit(self.centralwidget)
+        self.lineEdit.setObjectName(u"lineEdit")
+        self.lineEdit.setGeometry(QRect(10, 10, 113, 20))
+        self.label = QLabel(self.centralwidget)
+        self.label.setObjectName(u"label")
+        self.label.setGeometry(QRect(10, 40, 201, 16))
+        self.pushButton = QPushButton(self.centralwidget)
+        self.pushButton.setObjectName(u"pushButton")
+        self.pushButton.setGeometry(QRect(130, 10, 75, 23))
+        MainWindow.setCentralWidget(self.centralwidget)
+        self.menubar = QMenuBar(MainWindow)
+        self.menubar.setObjectName(u"menubar")
+        self.menubar.setGeometry(QRect(0, 0, 800, 21))
+        MainWindow.setMenuBar(self.menubar)
+        self.statusbar = QStatusBar(MainWindow)
+        self.statusbar.setObjectName(u"statusbar")
+        MainWindow.setStatusBar(self.statusbar)
+
+        self.retranslateUi(MainWindow)
+
+        QMetaObject.connectSlotsByName(MainWindow)
+
+    def retranslateUi(self, MainWindow):
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
+        self.label.setText(QCoreApplication.translate("MainWindow", u"TextLabel", None))
+        self.pushButton.setText(QCoreApplication.translate("MainWindow", u"PushButton", None))
 ```
+
+Koodissa määritellään elementtien tyypit ja nimet sekä niiden sijainti ja koko tulevassa ikkunaobjektissa. Esim. `self.pushButton.setGeometry(QRect(130, 10, 75, 23)))` määrittelee painiikkeen sijainim: vasemman yläkulman koordinaatit ikkunassa ovat x: 130 px Y: 10 px, leveys: 75 px ja korkeus: 23 px. Määritykset talentuvat luokkaan, jossa on metodi `setupUi`, joka mahdollistaa elementin käsittelyn. Varsinainen pääohjelma perii tämän luokan ja kutsuu `setupUi`-metodia.
+
+Varsinaisessa pääohjelmassa luodaan ikkunaolio. Sen tekemisenn tehdään uusi luokka, joka perii sekä `QMainWindow` että edelisen koodin `Ui_MainWindow` luokat. Tämän luokan konstruktori kutsuu sitten `setupUi`-metodia. Pääohjelma luo sovelluksen `QApplication`-luokasta. Ikkunaa on muistettava tehdä näkyväksi, koska Qt:ssa ikkunat ovat oeltuksena piilotettuja (hidden). Koodi päättyy tapahtumankäsittelijän (event loop / event handler) käynnistämiseen.
+
+```python
+# PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
+# KÄÄNETYSTÄ KÄYTTÖLITTYMÄTIEDOSTOSTA (MainWindow.py)
+# ===================================================
+
+# KIRJASTOJEN JA MODUULIEN LATAUKSET
+# ----------------------------------
+import os # Polkumääräykset
+import sys # Käynistysargumentit
+
+from PySide6 import QtWidgets #Qt-vimpaimet
+from MainWindow import Ui_MainWindow # Käänetyn käyttöliitymän luokka
+
+# Märitellään luokka, joka perii QMainWindow- ja UI_MainWindow luokan
+class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
+    """A class for creating main window for the application"""
+
+    # Määritellään oliomuodostin ja kutsutaan yliluokkien muodostimia
+    def __init__(self):
+        super().__init__()
+
+        # Kutsutaan käyttöliittymän muodostusmetodia setupUi
+        self.setupUi(self)
+
+# Luodaan sovellus
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan objekti pääikkunalle ja tehdään siitä näkyvä
+window = MainWindow()
+window.show()
+
+# Käynistetään sovellus ja tapahtumienkäsittelijä
+app.exec()   
+```
+
