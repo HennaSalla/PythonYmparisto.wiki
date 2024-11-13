@@ -93,3 +93,10 @@ if label != Nonne:
    # Mutetaan label-elementin sisältöä
    label.setText('Muutettu tekstiä')
 ```
+
+## Python-tiedostoksi käänetty käyttöliitymä
+
+Joskus on helpompaa käsitellä käyttöliittymäelementtejä suoraan Python-objektina. Käyttöliittymätiedoston konvertoidaan komenolla `pyside6-uic mainWindow.ui -o ui_MainWindow.py`. Konvertoidun tiedoston alku näyttää seuraavlata:
+
+```python
+```
