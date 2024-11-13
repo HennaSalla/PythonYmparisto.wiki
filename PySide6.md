@@ -28,3 +28,48 @@ Seuraavassa esimerkissä on yksinkertainen käyttöliittymän `.ui`-kuvaustiedos
    <widget class="QLineEdit" name="lineEdit">
 ```
 
+Käyttöliitymä koostuu ikkunoista, joiden sisällä on ns. vimpaimia (widget). Koodissa on määritelty sovelluksen pääikkuna (MainWindow) ja sen sisällä oleva tekstiruutu. Qt:ssa niitä kutsutaan QLineEdit-elementiksi. Elementille on anettu nimeksi `lineEdit`.
+
+Käyttöliittymätiedoston avulla voidaan luoda sovellus seuraavan koodin avulla:
+
+```python
+# PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISESTA
+# =================================================
+
+# KIRJASTOJEN JA MODUULIEN LATAUKSET
+# ----------------------------------
+import os # Tarvitaan mm. hakemistopolkujen käsittelyyn
+import sys # Tarvitaan sovelluksen argumenttien käsittelyyn
+from PySide6 import QtCore, QtGui, QtWidgets # Tärkeimmät Qt:n moduulit
+from PySide6.QtUiTools import QUiLoader # Tarvitaan käyttöliitymätiedoston lataamiseen
+
+
+# KÄYTTÖLIITTYMÄN LUOMINEN
+# ------------------------
+
+# Luodaan käyttöliittymätiedoston lataajaobjekti QUiLoader-luokasta
+loader = QUiLoader()
+
+# Määritellään sovellus objekti
+app = QtWidgets.QApplication(sys.argv)
+
+# Luodaan pääikkunan objekti ui-tiedoston perusteella, pääikkunalla ei ole isäntäobjektia
+window = loader.load('mainWindow.ui',None)
+
+# Asetetaan pääikkunan nimi
+window.setWindowTitle('TÄMÄ ON PÄÄIKKUNA')
+
+# Luodaan osoitin (pointer), joka viittaa käyttöliittymän elementtiin label
+label = window.findChild(QtWidgets.QLabel, 'label')
+
+statusBar = window.findChild(QtWidgets.QStatusBar, 'statusbar')
+statusBar.showMessage('Kaikki hyvin', -1)
+label.setText('Muutettu tekstiä')
+
+# Määritellään ikkuna näkyväksi, oletuksena kaikki ikkunat ovat piilotettuja
+window.show()
+
+# Ajetaan sovellus, tämä luo tapahtumankäsittelijän (event loop)
+# Python 2 sovelluksissa komento on app.exec_(), tuettu edelleen
+app.exec()
+```
