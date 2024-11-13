@@ -21,7 +21,7 @@ Kirjastojen ja moduulien riipuvuudet ilmenevät seuraavasta kaaviosta. Vihreä v
 _Kuvassa sovelluksen riippuvuusmalli. PyQt6-kirjasto on korvattu lopulisessa versiossa **PySide6**-kirjastolla_
 
 ## Tarvittavat kirjastot
-Sovellus käyttää sekä Pythonin sisäisiä että erikseen ladattavia ulkoisia kirjastoja. Tärkeimmät ulkoiset kirjastot ovat `PyQt6` käyttöliittymään ja `psycopg2` tietokantayhteksiin.
+Sovellus käyttää sekä Pythonin sisäisiä että erikseen ladattavia ulkoisia kirjastoja. Tärkeimmät ulkoiset kirjastot ovat `PySide6` käyttöliittymään ja `psycopg2` tietokantayhteksiin.
 
 > :reminder_ribbon: Muista aina, kun lisäät ulkoisen kirjaston `pip install` komennolla, päivitä myös `requiremensts.txt` tiedosto komenolla `pip freeze > requirements.txt`.
 
