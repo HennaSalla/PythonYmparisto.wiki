@@ -79,3 +79,17 @@ window.show()
 # Python 2 sovelluksissa komento on app.exec_(), tuettu edelleen
 app.exec()
 ```
+
+> :warning: Jos VisualStudio Codessa on koodin analysointi käytössä, esim. tietotyyppitarkistusten takia, edellinen koodi merkitään virheelliseksi. Kun se on pois käytöstä, koodi toimii. Jos tarkistus halutaan pitää käytössä on tarkistettava, että osoitin palauttaa muun kuin tyhjän arvon. Seuraavassa koodikatkelmassa tarkistus on päällä.
+
+```python
+# Luodaan osoitin (pointer), joka viittaa käyttöliittymän elementtiin label
+label = window.findChild(QtWidgets.QLabel, 'label')
+
+# Tarkistetaan, että elementti on olemassa
+if label != Nonne:
+   
+
+   # Mutetaan label-elementin sisältöä
+   label.setText('Muutettu tekstiä')
+```
