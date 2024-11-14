@@ -278,11 +278,11 @@ class Ui_MainWindow(object):
 
 ### Koodin suojaaminen ylikirjoittamiselta
 
-Kun käytetöön Python-koodiksi käänettyjä `ui`-tiedostoja vaarana on se, että oma koodi tulee ylikirjoitetuksi aina käyttölitymää päivitetäessä. VisualStudio Code-laajennus `Qt for Python` luo aina uuden python-käyttöliitymän, kun `.ui`-tiedostoa tallenetaan QtDesignerissa. Tästä syystä oma koodi ja automaattisesti luotu koodi kanattaa eriyttää. Seuraavssa esimerkissä näin on tehty:
+Kun käytetöön Python-koodiksi käänettyjä `ui`-tiedostoja vaarana on se, että oma koodi tulee ylikirjoitetuksi aina käyttölitymää päivitetäessä. VisualStudio Code-laajennus `Qt for Python` luo aina uuden python-käyttöliitymän, kun `.ui`-tiedostoa tallenetaan QtDesignerissa. Laajennus nimeää käänetyn tirdoston `_ui.py`-pääteellä. Tästä syystä oma koodi ja automaattisesti luotu koodi kanattaa eriyttää. Seuraavssa esimerkissä näin on tehty määritelemällä pääikkunan luokalle ominaisuus `ui`, jonka sisällä on käännetyn käyttöliitymän elementit ja valmiit toiminnot:
 
 ```python
 # PYSIDE6-MALLINE SOVELLUKSEN PÄÄIKKUNAN LUOMISEEN
-# KÄÄNETYSTÄ KÄYTTÖLITTYMÄTIEDOSTOSTA (MainWindow.py)
+# KÄÄNETYSTÄ KÄYTTÖLITTYMÄTIEDOSTOSTA (mainWindow_ui.py)
 # ===================================================
 
 # KIRJASTOJEN JA MODUULIEN LATAUKSET
