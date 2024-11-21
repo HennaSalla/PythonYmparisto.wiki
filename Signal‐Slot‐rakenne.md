@@ -38,4 +38,4 @@ Koodia voi tarvittaessa lyhentää kirjoittamalla agenttimetodin anonyyminä fun
   self.lastNameLineEdit.editingFinished.connect(lambda: self.beautifyElement(self.firstNameLineEdit))
 ```
 
-lambda korvaa välittäjämetodin agentMethod. connect-metodi kutsuu lambda-funktiota, joka puolestaan kutsuu lopullista beautifyElement-metodia ja välittää sille parametrina käsiteltävän firstNameLineEdit-elementin. Lambda-funtio on kuitenkin aina kirjoitettava yhdelle riville, jolloin se ei voi sisältää kehittyneitä rakenteita.
+`lambda` korvaa välittäjämetodin `agentMethod`. `connect`-metodi kutsuu `lambda`-funktiota, joka puolestaan kutsuu lopullista `beautifyElement`-metodia ja välittää sille parametrina käsiteltävän `firstNameLineEdit`-elementin. Lambda-funtio on kuitenkin aina kirjoitettava yhdelle riville, jolloin se ei voi sisältää kehittyneitä rakenteita.
